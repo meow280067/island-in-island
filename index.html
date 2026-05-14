@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>島中島 Island in Island | Roundlab × 小仙島 × 誠品南西</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F2E8;
+  --foam:#FBF7EE;
+  --sand:#E8DDC4;
+  --ocean:#5A7A93;
+  --ocean-deep:#2C4A5C;
+  --ocean-mist:#A8C0D1;
+  --herb:#6B7A56;
+  --herb-light:#A8B388;
+  --copper:#B08D57;
+  --copper-deep:#8B6B3F;
+  --ink:#2B2B2B;
+  --ink-soft:#5C5C5C;
+  --line:rgba(43,43,43,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.7;
+  letter-spacing:.02em;
+}
+.serif{font-family:'Noto Serif TC',serif;}
+.en-serif{font-family:'Cormorant Garamond','Playfair Display',serif;letter-spacing:.05em;}
+.en-display{font-family:'Playfair Display',serif;font-style:italic;}
+
+/* === Slide 基底 === */
+.slide{
+  min-height:100vh;
+  padding:90px 8vw;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.slide-num{
+  position:absolute;
+  bottom:36px;right:8vw;
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  color:var(--ink-soft);
+  letter-spacing:.3em;
+}
+.slide-tag{
+  position:absolute;
+  top:60px;left:8vw;
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  letter-spacing:.4em;
+  color:var(--copper);
+  text-transform:uppercase;
+}
+.slide-tag::before{
+  content:"—— ";
+  letter-spacing:0;
+}
+
+/* === 頁面標題系統 === */
+.h-zh{
+  font-family:'Noto Serif TC',serif;
+  font-weight:300;
+  font-size:clamp(40px,5vw,72px);
+  letter-spacing:.05em;
+  line-height:1.3;
+  color:var(--ink);
+  margin-bottom:.4em;
+}
+.h-en{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(18px,1.8vw,26px);
+  letter-spacing:.15em;
+  color:var(--ocean);
+  margin-bottom:1.5em;
+}
+.h-line{
+  width:48px;height:1px;
+  background:var(--copper);
+  margin-bottom:1.5em;
+}
+.lead{
+  font-family:'Noto Serif TC',serif;
+  font-weight:300;
+  font-size:clamp(17px,1.4vw,22px);
+  line-height:2;
+  color:var(--ink-soft);
+  max-width:780px;
+  letter-spacing:.04em;
+}
+
+/* === COVER === */
+.cover{
+  background:linear-gradient(180deg,var(--foam) 0%,var(--cream) 60%,var(--sand) 100%);
+  align-items:center;
+  text-align:center;
+  padding:60px 8vw;
+}
+.cover-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;
+  letter-spacing:.6em;
+  color:var(--copper);
+  text-transform:uppercase;
+  margin-bottom:32px;
+}
+.cover-title{
+  font-family:'Noto Serif TC',serif;
+  font-weight:200;
+  font-size:clamp(60px,9vw,140px);
+  letter-spacing:.08em;
+  line-height:1.1;
+  color:var(--ocean-deep);
+  margin-bottom:24px;
+}
+.cover-en{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(20px,2.4vw,36px);
+  letter-spacing:.25em;
+  color:var(--copper);
+  margin-bottom:48px;
+}
+.cover-divider{
+  display:flex;align-items:center;justify-content:center;gap:24px;
+  margin-bottom:48px;
+}
+.cover-divider .line{width:80px;height:1px;background:var(--copper);}
+.cover-divider .dot{width:6px;height:6px;border-radius:50%;background:var(--copper);}
+.cover-tagline{
+  font-family:'Noto Serif TC',serif;
+  font-weight:300;
+  font-size:clamp(18px,1.6vw,22px);
+  line-height:2.2;
+  color:var(--ink);
+  letter-spacing:.1em;
+  margin-bottom:80px;
+}
+.cover-meta{
+  display:flex;justify-content:center;gap:60px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;
+  letter-spacing:.3em;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+}
+.cover-meta span{display:block;margin-top:6px;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:.1em;color:var(--ink);}
+
+.island-icon{
+  position:absolute;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:var(--ocean-mist);
+  opacity:.3;
+  font-size:200px;
+  pointer-events:none;
+}
+.cover .island-icon.left{top:60px;left:60px;}
+.cover .island-icon.right{bottom:60px;right:60px;}
+
+/* === 兩欄佈局 === */
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;
+}
+.three-col{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:50px;
+}
+
+/* === 卡片 === */
+.card{
+  background:var(--foam);
+  border:1px solid var(--line);
+  padding:36px 32px;
+  position:relative;
+}
+.card-num{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:48px;
+  color:var(--copper);
+  opacity:.5;
+  margin-bottom:8px;
+}
+.card-title{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:22px;
+  margin-bottom:8px;
+  letter-spacing:.05em;
+}
+.card-en{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--ocean);
+  font-size:15px;
+  letter-spacing:.15em;
+  margin-bottom:16px;
+}
+.card-body{
+  font-size:14px;
+  line-height:1.9;
+  color:var(--ink-soft);
+}
+
+/* === 島嶼角色卡 === */
+.island-card{
+  background:var(--foam);
+  padding:40px 32px;
+  border-top:2px solid var(--copper);
+  position:relative;
+}
+.island-card.ocean{border-top-color:var(--ocean);}
+.island-card.herb{border-top-color:var(--herb);}
+.island-emoji{
+  font-size:40px;
+  margin-bottom:16px;
+  display:block;
+}
+.island-name{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:24px;
+  letter-spacing:.08em;
+  margin-bottom:4px;
+}
+.island-en{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--ocean);
+  font-size:14px;
+  letter-spacing:.15em;
+  margin-bottom:20px;
+}
+.island-rep{
+  font-size:13px;
+  color:var(--copper);
+  letter-spacing:.2em;
+  margin-bottom:8px;
+  text-transform:uppercase;
+  font-family:'Cormorant Garamond',serif;
+}
+.island-desc{
+  font-family:'Noto Serif TC',serif;
+  font-weight:400;
+  font-size:16px;
+  line-height:2;
+  color:var(--ink);
+}
+
+/* === 空間平面圖 === */
+.floor-plan{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+  background:var(--foam);
+  border:1px solid var(--line);
+  margin-top:24px;
+  position:relative;
+  min-height:420px;
+}
+.zone{
+  padding:40px 32px;
+  position:relative;
+}
+.zone.left{background:linear-gradient(135deg,#E5EEF5 0%,#C8D7E2 100%);}
+.zone.right{background:linear-gradient(135deg,#EFEAD9 0%,#D9CDA8 100%);}
+.zone-tag{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  letter-spacing:.3em;
+  color:var(--ocean-deep);
+  margin-bottom:8px;
+}
+.zone.right .zone-tag{color:var(--herb);}
+.zone-name{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:28px;
+  letter-spacing:.05em;
+  margin-bottom:24px;
+}
+.zone-list{
+  list-style:none;
+  font-size:14px;
+  line-height:2.2;
+}
+.zone-list li::before{
+  content:"·  ";
+  color:var(--copper);
+}
+.center-mark{
+  background:var(--foam);
+  padding:20px 40px;
+  border:1px solid var(--copper);
+  border-radius:50px;
+  font-family:'Noto Serif TC',serif;
+  font-size:14px;
+  letter-spacing:.15em;
+  text-align:center;
+  color:var(--copper-deep);
+  display:block;
+  width:fit-content;
+  margin:28px auto 0;
+  line-height:1.8;
+}
+
+/* === 商品 === */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.product{
+  background:var(--foam);
+  padding:28px 24px;
+  border:1px solid var(--line);
+  position:relative;
+}
+.product.feature{border:1.5px solid var(--copper);background:linear-gradient(180deg,#FFFAF0 0%,var(--foam) 100%);}
+.product-icon{font-size:32px;margin-bottom:14px;display:block;}
+.product-badge{
+  position:absolute;top:14px;right:14px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:11px;
+  color:var(--copper);
+  letter-spacing:.2em;
+}
+.product-name{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:18px;
+  letter-spacing:.05em;
+  margin-bottom:6px;
+  line-height:1.4;
+}
+.product-en{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--ocean);
+  font-size:13px;
+  letter-spacing:.12em;
+  margin-bottom:14px;
+}
+.product-desc{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.product-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  color:var(--copper-deep);
+  letter-spacing:.1em;
+}
+
+/* === 任務集章 === */
+.tasks{
+  display:grid;
+  grid-template-columns:repeat(3,1fr) auto 1fr;
+  gap:28px;
+  align-items:stretch;
+  margin-top:32px;
+}
+.task{
+  background:var(--foam);
+  padding:32px 24px;
+  border:1px solid var(--line);
+  text-align:center;
+  position:relative;
+}
+.task-num{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:42px;
+  color:var(--copper);
+  line-height:1;
+  margin-bottom:12px;
+}
+.task-stamp{
+  width:48px;height:48px;
+  border:1.5px dashed var(--copper);
+  border-radius:50%;
+  margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--copper);
+  font-size:14px;
+  letter-spacing:.1em;
+}
+.task-title{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:17px;
+  margin-bottom:8px;
+}
+.task-desc{
+  font-size:12.5px;
+  line-height:1.7;
+  color:var(--ink-soft);
+}
+.arrow{
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  color:var(--copper);
+}
+.reward{
+  background:linear-gradient(135deg,#5A7A93 0%,#2C4A5C 100%);
+  padding:32px 24px;
+  color:var(--foam);
+  text-align:center;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.reward-emoji{font-size:48px;margin-bottom:12px;}
+.reward-label{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;
+  letter-spacing:.3em;
+  margin-bottom:8px;
+  opacity:.85;
+}
+.reward-title{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:20px;
+  letter-spacing:.08em;
+}
+
+/* === 階段 === */
+.phase-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin-top:20px;
+}
+.phase{
+  border-top:2px solid var(--copper);
+  padding:24px 0 0;
+}
+.phase-num{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--copper);
+  font-size:14px;
+  letter-spacing:.25em;
+  margin-bottom:6px;
+  text-transform:uppercase;
+}
+.phase-title{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:19px;
+  letter-spacing:.05em;
+  margin-bottom:4px;
+}
+.phase-date{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  color:var(--ocean);
+  letter-spacing:.1em;
+  margin-bottom:16px;
+}
+.phase-list{
+  list-style:none;
+  font-size:13px;
+  line-height:2;
+  color:var(--ink-soft);
+}
+.phase-list li{
+  padding:8px 0;
+  border-bottom:1px dashed var(--line);
+}
+.phase-list li:last-child{border:none;}
+.phase-list strong{
+  color:var(--ink);
+  font-weight:500;
+  display:block;
+  margin-bottom:2px;
+  font-size:13.5px;
+}
+
+/* === KOL === */
+.kol-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+  margin-top:24px;
+}
+.kol-card{
+  background:var(--foam);
+  padding:36px 32px;
+  border-left:3px solid var(--copper);
+}
+.kol-card.ocean{border-left-color:var(--ocean);}
+.kol-card.herb{border-left-color:var(--herb);}
+.kol-type{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  letter-spacing:.3em;
+  color:var(--copper);
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.kol-card.ocean .kol-type{color:var(--ocean);}
+.kol-card.herb .kol-type{color:var(--herb);}
+.kol-name{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:22px;
+  letter-spacing:.05em;
+  margin-bottom:6px;
+}
+.kol-count{
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;
+  color:var(--ink-soft);
+  margin-bottom:20px;
+  letter-spacing:.1em;
+}
+.kol-msg{
+  font-family:'Noto Serif TC',serif;
+  font-weight:400;
+  font-size:14.5px;
+  line-height:2;
+  color:var(--ink);
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.kol-target{
+  font-size:13px;
+  color:var(--ink-soft);
+  line-height:1.9;
+  margin-bottom:14px;
+}
+
+/* === 數字 / KPI === */
+.kpi-hero{
+  text-align:center;
+  margin-bottom:48px;
+}
+.kpi-hero-num{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(60px,8vw,120px);
+  color:var(--ocean-deep);
+  letter-spacing:.04em;
+  line-height:1;
+  margin-bottom:8px;
+}
+.kpi-hero-unit{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:18px;
+  color:var(--copper);
+  letter-spacing:.3em;
+  margin-bottom:16px;
+}
+.kpi-hero-label{
+  font-family:'Noto Serif TC',serif;
+  font-size:15px;
+  letter-spacing:.2em;
+  color:var(--ink-soft);
+}
+.kpi-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;
+  max-width:880px;margin:0 auto;
+}
+.kpi-side{
+  background:var(--foam);
+  padding:36px 32px;
+  border:1px solid var(--line);
+}
+.kpi-side-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ocean);
+  margin-bottom:6px;
+}
+.kpi-side.herb .kpi-side-brand{color:var(--herb);}
+.kpi-side-amt{
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  color:var(--ink);
+  letter-spacing:.03em;
+  margin-bottom:4px;
+}
+.kpi-side-pct{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:15px;
+  color:var(--copper);
+  letter-spacing:.15em;
+  margin-bottom:20px;
+}
+.kpi-side-list{
+  list-style:none;
+  font-size:13.5px;
+  line-height:2.1;
+  color:var(--ink-soft);
+}
+.kpi-side-list li{
+  display:flex;justify-content:space-between;
+  padding:6px 0;
+  border-bottom:1px dashed var(--line);
+}
+.kpi-side-list li:last-child{border:none;}
+.kpi-side-list span{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--ink);
+  letter-spacing:.05em;
+}
+
+.kpi-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:32px;
+  font-size:14px;
+}
+.kpi-table th,.kpi-table td{
+  text-align:left;
+  padding:14px 16px;
+  border-bottom:1px solid var(--line);
+}
+.kpi-table th{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  letter-spacing:.2em;
+  color:var(--copper);
+  text-transform:uppercase;
+  font-size:12.5px;
+  font-weight:400;
+}
+.kpi-table td:first-child{
+  font-family:'Noto Serif TC',serif;
+  color:var(--ink);
+}
+.kpi-table td:not(:first-child){
+  font-family:'Cormorant Garamond',serif;
+  text-align:right;
+  color:var(--ocean);
+  font-size:16px;
+}
+
+/* === 時程 Gantt === */
+.timeline{
+  margin-top:32px;
+  background:var(--foam);
+  padding:32px;
+  border:1px solid var(--line);
+}
+.timeline-row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:24px;
+  padding:18px 0;
+  border-bottom:1px dashed var(--line);
+  align-items:center;
+}
+.timeline-row:last-child{border:none;}
+.timeline-label{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:15px;
+}
+.timeline-label small{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--ink-soft);
+  font-size:13px;
+  letter-spacing:.1em;
+  margin-top:2px;
+}
+.timeline-bar{
+  position:relative;
+  height:32px;
+  background:rgba(176,141,87,.08);
+  border-radius:2px;
+}
+.timeline-fill{
+  position:absolute;top:0;bottom:0;
+  background:linear-gradient(90deg,var(--copper) 0%,var(--copper-deep) 100%);
+  border-radius:2px;
+  display:flex;align-items:center;padding:0 12px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:12px;
+  color:#fff;
+  letter-spacing:.1em;
+}
+.timeline-fill.ocean{background:linear-gradient(90deg,var(--ocean) 0%,var(--ocean-deep) 100%);}
+.timeline-fill.herb{background:linear-gradient(90deg,var(--herb-light) 0%,var(--herb) 100%);}
+.timeline-axis{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:24px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:8px;
+}
+.timeline-axis-labels{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:12px;
+  letter-spacing:.1em;
+  color:var(--ink-soft);
+}
+
+/* === 套組 Bundle === */
+.section-sub{
+  display:flex;align-items:baseline;gap:14px;
+  margin:8px 0 20px;
+}
+.section-sub-zh{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:18px;
+  letter-spacing:.1em;
+  color:var(--ink);
+}
+.section-sub-en{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--copper);
+  letter-spacing:.25em;
+  text-transform:uppercase;
+}
+.section-sub-line{
+  flex:1;height:1px;background:var(--line);
+}
+.bundle-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-bottom:48px;
+}
+.bundle{
+  background:var(--foam);
+  padding:32px 28px;
+  border:1px solid var(--copper);
+  position:relative;
+}
+.bundle.ocean{border-color:var(--ocean);background:linear-gradient(180deg,#FCFAF4 0%,#F1EBDB 100%);}
+.bundle.set{background:linear-gradient(135deg,#EFEAD9 0%,#E5D7B5 100%);}
+.bundle-tag{
+  position:absolute;
+  top:18px;right:20px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:12px;
+  letter-spacing:.3em;
+  color:var(--copper);
+  text-transform:uppercase;
+}
+.bundle.ocean .bundle-tag{color:var(--ocean);}
+.bundle-icon{
+  font-size:38px;
+  display:block;
+  margin-bottom:14px;
+}
+.bundle-name{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:24px;
+  letter-spacing:.06em;
+  margin-bottom:4px;
+}
+.bundle-en{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--ocean);
+  letter-spacing:.15em;
+  margin-bottom:22px;
+}
+.bundle-list{
+  list-style:none;
+  font-size:13.5px;
+  line-height:1.95;
+  color:var(--ink);
+  padding-bottom:14px;
+  border-bottom:1px dashed var(--line);
+  margin-bottom:14px;
+}
+.bundle-list li{padding:4px 0;}
+.bundle-list li::before{content:"·  ";color:var(--copper);}
+.bundle-price{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:16px;
+  color:var(--copper-deep);
+  letter-spacing:.1em;
+}
+
+/* === 周邊 Merch === */
+.merch-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.merch{
+  background:var(--foam);
+  padding:22px 14px;
+  border:1px solid var(--line);
+  text-align:center;
+  transition:all .3s;
+}
+.merch:hover{border-color:var(--copper);}
+.merch-icon{
+  font-size:30px;
+  display:block;
+  margin-bottom:10px;
+}
+.merch-name{
+  font-family:'Noto Serif TC',serif;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.04em;
+  margin-bottom:4px;
+}
+.merch-desc{
+  font-size:11.5px;
+  color:var(--ink-soft);
+  line-height:1.6;
+}
+
+/* === 謝謝頁 === */
+.thanks{
+  background:linear-gradient(180deg,var(--foam) 0%,var(--cream) 50%,var(--sand) 100%);
+  align-items:center;
+  text-align:center;
+  justify-content:center;
+}
+.thanks-en{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(60px,9vw,140px);
+  color:var(--copper);
+  letter-spacing:.05em;
+  margin-bottom:16px;
+}
+.thanks-zh{
+  font-family:'Noto Serif TC',serif;
+  font-weight:200;
+  font-size:clamp(50px,7vw,100px);
+  color:var(--ocean-deep);
+  letter-spacing:.4em;
+  margin-bottom:48px;
+  padding-left:.4em;
+}
+.thanks-line{
+  width:80px;height:1px;background:var(--copper);margin:0 auto 32px;
+}
+.thanks-meta{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:16px;
+  color:var(--ink-soft);
+  letter-spacing:.3em;
+}
+
+/* === 導航 === */
+.nav{
+  position:fixed;
+  right:24px;top:50%;
+  transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:10px;
+  z-index:100;
+}
+.nav a{
+  width:8px;height:8px;
+  background:rgba(43,43,43,.25);
+  border-radius:50%;
+  display:block;
+  transition:all .3s;
+}
+.nav a:hover,.nav a.active{
+  background:var(--copper);
+  transform:scale(1.4);
+}
+.print-btn{
+  position:fixed;
+  top:24px;right:24px;
+  background:var(--ocean-deep);
+  color:var(--foam);
+  border:none;
+  padding:10px 18px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;
+  letter-spacing:.2em;
+  cursor:pointer;
+  z-index:100;
+  transition:all .3s;
+}
+.print-btn:hover{background:var(--copper);}
+
+/* === Responsive === */
+@media(max-width:1024px){
+  .slide{padding:60px 5vw;}
+  .two-col,.kpi-split{grid-template-columns:1fr;gap:40px;}
+  .three-col,.product-grid,.kol-grid,.phase-grid{grid-template-columns:1fr;}
+  .tasks{grid-template-columns:1fr;}
+  .arrow{transform:rotate(90deg);}
+  .nav{display:none;}
+  .floor-plan{grid-template-columns:1fr;}
+  .center-mark{margin-top:20px;}
+}
+
+/* === Print === */
+@media print{
+  .nav,.print-btn{display:none;}
+  .slide{min-height:auto;page-break-after:always;padding:40px;}
+  body{background:#fff;}
+}
+
+/* === Reveal 動效 === */
+.fade-up{opacity:0;transform:translateY(20px);transition:all .8s ease;}
+.fade-up.in{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#s1" data-i="1"></a>
+  <a href="#s2" data-i="2"></a>
+  <a href="#s3" data-i="3"></a>
+  <a href="#s4" data-i="4"></a>
+  <a href="#s5" data-i="5"></a>
+  <a href="#s6" data-i="6"></a>
+  <a href="#s7" data-i="7"></a>
+  <a href="#s8" data-i="8"></a>
+  <a href="#s9" data-i="9"></a>
+  <a href="#s10" data-i="10"></a>
+  <a href="#s11" data-i="11"></a>
+  <a href="#s12" data-i="12"></a>
+</nav>
+
+<!-- ============ 01 封面 ============ -->
+<section id="s1" class="slide cover">
+  <div class="island-icon left">~</div>
+  <div class="island-icon right">~</div>
+
+  <div class="cover-brand">Roundlab × 小仙島 × 誠品南西</div>
+
+  <h1 class="cover-title">島 中 島</h1>
+  <div class="cover-en">Island in Island</div>
+
+  <div class="cover-divider">
+    <span class="line"></span>
+    <span class="dot"></span>
+    <span class="line"></span>
+  </div>
+
+  <p class="cover-tagline">
+    遠方有兩座島嶼<br>
+    正用最溫柔的方式，向台灣女生說話
+  </p>
+
+  <div class="cover-meta">
+    <div>VENUE<span>誠品南西</span></div>
+    <div>DATE<span>2026.08.01 — 08.30</span></div>
+    <div>FORMAT<span>30 Days Pop-Up</span></div>
+  </div>
+
+  <div class="slide-num">01 / 12</div>
+</section>
+
+
+<!-- ============ 02 為什麼是現在 ============ -->
+<section id="s2" class="slide">
+  <div class="slide-tag">Why Now</div>
+
+  <div class="two-col">
+    <div>
+      <h2 class="h-zh">為什麼<br>是這個夏天？</h2>
+      <div class="h-en">A summer for inner & outer hydration</div>
+      <div class="h-line"></div>
+      <p class="lead">
+        台灣女性的保養意識，正從「擦在臉上」延伸至「喝進身體」。
+        韓系極簡保水 × 東方漢方草本，兩種文化在同一個夏天，
+        被同一群人同時打開。
+      </p>
+    </div>
+
+    <div class="three-col" style="grid-template-columns:1fr;gap:24px;">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-title">韓系保養市場</div>
+        <div class="card-en">K-Beauty Wave 3.0</div>
+        <div class="card-body">
+          Roundlab 1025 獨島系列在 IG / 小紅書聲量持續攀升，<br>
+          「敏感肌專用」與「玻尿酸保水」雙標籤精準命中台灣 25–35 歲女性。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-title">漢方手搖飲復興</div>
+        <div class="card-en">The Herbal Renaissance</div>
+        <div class="card-body">
+          從青草茶到漢方手搖，台灣消費者重新發現「內保養」的文化價值。<br>
+          小仙島正是這股新東方養生浪潮的代表品牌。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-title">誠品南西流量場</div>
+        <div class="card-en">A Cultural Crossroad</div>
+        <div class="card-body">
+          年輕女性、文青族群、捷運出口集散地。<br>
+          快閃店若能做出「策展感」，就能在 30 天內成為夏季話題地標。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">02 / 12</div>
+</section>
+
+
+<!-- ============ 03 兩座島的相遇 ============ -->
+<section id="s3" class="slide">
+  <div class="slide-tag">Two Brands Meet</div>
+
+  <h2 class="h-zh">兩座島的相遇</h2>
+  <div class="h-en">When two islands write a letter together</div>
+  <div class="h-line"></div>
+
+  <div class="two-col" style="margin-top:40px;">
+    <div class="island-card ocean">
+      <span class="island-emoji">🌊</span>
+      <div class="island-rep">KOREA</div>
+      <div class="island-name">Roundlab</div>
+      <div class="island-en">From Dokdo, the purest water</div>
+      <p class="island-desc">
+        來自韓國最東邊的獨島，<br>
+        Roundlab 用最純淨的海水為起點，<br>
+        為敏感肌打造一整套溫柔的保水方程式。
+      </p>
+      <p style="margin-top:20px;font-size:13px;color:var(--ink-soft);line-height:2;">
+        主推：1025 獨島系列、白樺樹保濕防曬<br>
+        IP：海獺・象徵島嶼上最溫柔的居民
+      </p>
+    </div>
+
+    <div class="island-card herb">
+      <span class="island-emoji">🏝️</span>
+      <div class="island-rep" style="color:var(--herb);">TAIWAN</div>
+      <div class="island-name">小仙島</div>
+      <div class="island-en">Where herbs become a daily ritual</div>
+      <p class="island-desc">
+        小仙島把漢方草本，<br>
+        用一杯手搖飲的距離，<br>
+        重新放回台灣女生的日常裡。
+      </p>
+      <p style="margin-top:20px;font-size:13px;color:var(--ink-soft);line-height:2;">
+        主打：漢方手搖飲、漢方保養茶包<br>
+        精神：把養生變成今天就能做的事
+      </p>
+    </div>
+  </div>
+
+  <p class="lead" style="text-align:center;margin:60px auto 0;max-width:680px;font-style:italic;color:var(--copper-deep);">
+    一個是海，一個是島。<br>
+    當兩者相遇，誕生第三座島──南西島。
+  </p>
+
+  <div class="slide-num">03 / 12</div>
+</section>
+
+
+<!-- ============ 04 世界觀 ============ -->
+<section id="s4" class="slide">
+  <div class="slide-tag">The Concept</div>
+
+  <h2 class="h-zh">島 中 島 世界觀</h2>
+  <div class="h-en">The world of three islands</div>
+  <div class="h-line"></div>
+
+  <p class="lead" style="margin-bottom:48px;">
+    我們把這次快閃，建構為一座「島中島」── <br>
+    在台北南西的中央，浮現出兩座遠方的島嶼。
+  </p>
+
+  <div class="three-col">
+    <div class="island-card ocean">
+      <span class="island-emoji">🌊</span>
+      <div class="island-rep">ISLAND 01</div>
+      <div class="island-name">獨島</div>
+      <div class="island-en">Dokdo · Korea</div>
+      <p class="island-desc">
+        代表：Roundlab<br>
+        象徵：純淨海水、玻尿酸保水
+      </p>
+    </div>
+
+    <div class="island-card herb">
+      <span class="island-emoji">🏝️</span>
+      <div class="island-rep" style="color:var(--herb);">ISLAND 02</div>
+      <div class="island-name">小仙島</div>
+      <div class="island-en">Xiao-Xian Dao · Taiwan</div>
+      <p class="island-desc">
+        代表：小仙島漢方<br>
+        象徵：山林草本、漢方養生
+      </p>
+    </div>
+
+    <div class="island-card">
+      <span class="island-emoji">✨</span>
+      <div class="island-rep">ISLAND 03</div>
+      <div class="island-name">南西島　<span style="font-size:13px;color:var(--copper);font-weight:400;letter-spacing:.1em;font-style:italic;font-family:'Cormorant Garamond',serif;">（待定命名）</span></div>
+      <div class="island-en">Nan-Xi Dao · Taipei</div>
+      <p class="island-desc">
+        代表：誠品南西快閃<br>
+        象徵：兩島相遇之地、給台灣女生的情書
+      </p>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:60px;font-family:'Noto Serif TC',serif;font-weight:300;font-size:18px;color:var(--ink-soft);letter-spacing:.1em;line-height:2;">
+    海 × 島 × 城<br>
+    內保養 × 外保養 × 儀式感
+  </p>
+
+  <div class="slide-num">04 / 12</div>
+</section>
+
+
+<!-- ============ 05 空間設計 ============ -->
+<section id="s5" class="slide">
+  <div class="slide-tag">Space Design</div>
+
+  <h2 class="h-zh">海 × 島 · 對半相遇</h2>
+  <div class="h-en">10 ping divided in half — ocean meets island</div>
+  <div class="h-line"></div>
+
+  <p class="lead" style="margin-bottom:24px;">
+    將 10 坪空間以視覺對比劃為兩半 ──<br>
+    一邊是「海洋」（Roundlab 獨島），一邊是「島嶼」（小仙島），<br>
+    在中央交界處，三座島嶼模型悄然浮現。
+  </p>
+
+  <div class="floor-plan">
+    <div class="zone left">
+      <div class="zone-tag">A ZONE · 5 PING</div>
+      <div class="zone-name">🌊 海洋 OCEAN</div>
+      <ul class="zone-list">
+        <li>Roundlab 商品主櫃（1025 獨島系列）</li>
+        <li>白樺樹保濕防曬副櫃</li>
+        <li>海獺玩偶展示牆</li>
+        <li>韓系藍白色調、漁網與燈塔意象</li>
+        <li>試用體驗檯</li>
+      </ul>
+    </div>
+
+    <div class="zone right">
+      <div class="zone-tag">B ZONE · 5 PING</div>
+      <div class="zone-name">🏝️ 島嶼 ISLAND</div>
+      <ul class="zone-list">
+        <li>小仙島手搖飲吧台</li>
+        <li>漢方保養茶包陳列</li>
+        <li>漢方標本牆 + 茶香嗅覺體驗</li>
+        <li>木質 × 麻繩 × 米色棉布</li>
+        <li>漢方藥櫃道具</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="center-mark">
+    ✦ 中央交界 ✦<br>
+    <span style="font-size:12px;color:var(--ink-soft);letter-spacing:.12em;">霜淇淋取貨．島嶼模型．明信片郵筒</span>
+  </div>
+
+  <div class="slide-num">05 / 12</div>
+</section>
+
+
+<!-- ============ 06 商品陣容 ============ -->
+<section id="s6" class="slide">
+  <div class="slide-tag">Product Lineup</div>
+
+  <h2 class="h-zh">五件商品，一個夏天</h2>
+  <div class="h-en">Five offerings that complete the island</div>
+  <div class="h-line"></div>
+
+  <div class="product-grid">
+    <div class="product feature">
+      <span class="product-badge">★ Exclusive</span>
+      <span class="product-icon">🍦</span>
+      <div class="product-name">聯名獨家霜淇淋　<span style="font-size:12px;color:var(--copper);font-weight:400;letter-spacing:.05em;font-family:'Cormorant Garamond',serif;font-style:italic;">（口味待討論）</span></div>
+      <div class="product-en">Island Swirl Soft Cream</div>
+      <p class="product-desc">
+        概念方向：雙色螺旋（藍白海洋 × 米琥珀草本）。<br>
+        頂部插「島嶼小紙旗」，可帶走作紀念。
+      </p>
+      <div class="product-price">NT$ 120 — 150</div>
+    </div>
+
+    <div class="product">
+      <span class="product-icon">🥤</span>
+      <div class="product-name">小仙島漢方手搖飲</div>
+      <div class="product-en">Herbal Brew</div>
+      <p class="product-desc">
+        小仙島原生招牌，每日現場製作。<br>
+        漢方草本系列，內保養的入口。
+      </p>
+      <div class="product-price">NT$ 60 — 120</div>
+    </div>
+
+    <div class="product">
+      <span class="product-badge" style="color:var(--herb);">TBD</span>
+      <span class="product-icon">🍵</span>
+      <div class="product-name">小仙島漢方保養茶包　<span style="font-size:12px;color:var(--copper);font-weight:400;letter-spacing:.05em;font-family:'Cormorant Garamond',serif;font-style:italic;">（待討論・可納參考）</span></div>
+      <div class="product-en">Daily Herbal Ritual</div>
+      <p class="product-desc">
+        建議納入提案，待小仙島內部討論。<br>
+        概念：帶得走的「內保養」，<br>
+        與 Roundlab「外保養」呼應。
+      </p>
+      <div class="product-price">NT$ 300 — 500（暫定）</div>
+    </div>
+
+    <div class="product">
+      <span class="product-icon">💧</span>
+      <div class="product-name">Roundlab 1025 獨島系列</div>
+      <div class="product-en">Dokdo Hydration Line</div>
+      <p class="product-desc">
+        Roundlab 招牌系列，玻尿酸保水核心，
+        敏感肌專用。此次快閃主推 A 線。
+      </p>
+      <div class="product-price">NT$ 500 — 1,500</div>
+    </div>
+
+    <div class="product">
+      <span class="product-icon">☀️</span>
+      <div class="product-name">Roundlab 白樺樹防曬</div>
+      <div class="product-en">Birch Juice Sun Care</div>
+      <p class="product-desc">
+        夏季當令商品，白樺樹保濕成分，
+        清透不黏膩。此次快閃主推 B 線。
+      </p>
+      <div class="product-price">NT$ 500 — 1,200</div>
+    </div>
+
+    <div class="product" style="background:linear-gradient(135deg,#E5EEF5 0%,#D1E0EC 100%);border-color:var(--ocean);">
+      <span class="product-badge" style="color:var(--ocean-deep);">SET</span>
+      <span class="product-icon">☀️</span>
+      <div class="product-name">夏日降溫組</div>
+      <div class="product-en">Summer Cooling Bundle</div>
+      <p class="product-desc">
+        Roundlab × 小仙島聯名組合，<br>
+        以聯名套組帶動客單價提升。<br>
+        <span style="color:var(--copper-deep);font-size:12.5px;">例：茶飲／霜淇淋 + 1025 化妝水 200ml<br>+ 白樺樹防曬棒（詳見下頁）</span>
+      </p>
+      <div class="product-price">內容待討論</div>
+    </div>
+  </div>
+
+  <div class="slide-num">06 / 12</div>
+</section>
+
+
+<!-- ============ 07 套組優惠 × 聯名周邊 ============ -->
+<section id="s7" class="slide">
+  <div class="slide-tag">Offers & Merch</div>
+
+  <h2 class="h-zh">套組優惠 × 聯名周邊</h2>
+  <div class="h-en">Bundles that tell a story</div>
+  <div class="h-line"></div>
+
+  <div class="section-sub">
+    <span class="section-sub-zh">聯名套組</span>
+    <span class="section-sub-en">Bundles</span>
+    <span class="section-sub-line"></span>
+  </div>
+
+  <div class="bundle-grid">
+    <div class="bundle ocean">
+      <span class="bundle-tag">Hydration</span>
+      <span class="bundle-icon">💧</span>
+      <div class="bundle-name">獨島補水組</div>
+      <div class="bundle-en">Dokdo Hydration Set</div>
+      <ul class="bundle-list">
+        <li>Roundlab 1025 獨島化妝水 200ml</li>
+        <li>Roundlab 1025 獨島保濕乳液 200ml</li>
+        <li>Roundlab 1025 獨島水凝膠面膜 30ml × 10 入</li>
+        <li>小仙島茶飲</li>
+      </ul>
+    </div>
+
+    <div class="bundle set">
+      <span class="bundle-tag">Summer Set</span>
+      <span class="bundle-icon">☀️</span>
+      <div class="bundle-name">夏日降溫組</div>
+      <div class="bundle-en">Summer Cooling Bundle</div>
+      <ul class="bundle-list">
+        <li>小仙島茶飲 / 聯名霜淇淋（擇一）</li>
+        <li>Roundlab 1025 化妝水 200ml</li>
+        <li>Roundlab 白樺樹防曬棒</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-sub">
+    <span class="section-sub-zh">聯名周邊</span>
+    <span class="section-sub-en">Merch & Gifts</span>
+    <span class="section-sub-line"></span>
+  </div>
+
+  <div class="merch-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="merch">
+      <span class="merch-icon">🧣</span>
+      <div class="merch-name">聯名手帕 / 絲巾 / 杯套</div>
+      <div class="merch-desc">買套組即贈<br>（款式待討論）</div>
+    </div>
+    <div class="merch">
+      <span class="merch-icon">💌</span>
+      <div class="merch-name">島嶼明信片</div>
+      <div class="merch-desc">章 3 任務道具<br>店家代寄</div>
+    </div>
+    <div class="merch">
+      <span class="merch-icon">👜</span>
+      <div class="merch-name">聯名提袋</div>
+      <div class="merch-desc">買高單價套組附贈<br><span style="color:var(--copper);font-style:italic;">（待討論）</span></div>
+    </div>
+  </div>
+
+  <div class="slide-num">07 / 12</div>
+</section>
+
+
+<!-- ============ 08 互動機制 ============ -->
+<section id="s8" class="slide">
+  <div class="slide-tag">Island Passport</div>
+
+  <h2 class="h-zh">島嶼護照（集章活動）</h2>
+  <div class="h-en">A passport that becomes a story</div>
+  <div class="h-line"></div>
+
+  <p class="lead" style="margin-bottom:8px;">
+    我們設計「島嶼護照」── <br>
+    讓每位走進南西島的客人，都能完成屬於自己的儀式。
+  </p>
+
+  <div class="tasks">
+    <div class="task">
+      <div class="task-num">01</div>
+      <div class="task-stamp">stamp</div>
+      <div class="task-title">IG 打卡</div>
+      <div class="task-desc">
+        在快閃店任一角度拍照<br>
+        tag <strong style="color:var(--copper);">#島中島</strong>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-num">02</div>
+      <div class="task-stamp">stamp</div>
+      <div class="task-title">支持兩座島</div>
+      <div class="task-desc">
+        購買 Roundlab 任一品項<br>
+        或 小仙島漢方茶飲
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-num">03</div>
+      <div class="task-stamp">stamp</div>
+      <div class="task-title">寫一張明信片</div>
+      <div class="task-desc">
+        寫給自己 / 姐妹 / 媽媽<br>
+        店家代寄
+      </div>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="reward">
+      <div class="reward-emoji">🦦</div>
+      <div class="reward-label">REWARD</div>
+      <div class="reward-title">海獺玩偶<br>乙隻</div>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:48px;font-family:'Noto Serif TC',serif;font-weight:300;font-style:italic;font-size:15px;color:var(--ink-soft);letter-spacing:.05em;line-height:2;">
+    為什麼是海獺？──<br>
+    Roundlab 全球粉絲都在收藏的 IP，<br>
+    一隻可愛海獺，承載的是 30 天的島嶼記憶。
+  </p>
+
+  <div class="slide-num">08 / 12</div>
+</section>
+
+
+<!-- ============ 09 行銷三階段 ============ -->
+<section id="s9" class="slide">
+  <div class="slide-tag">Marketing Phases</div>
+
+  <h2 class="h-zh">四個節奏，三十天</h2>
+  <div class="h-en">From whisper to wave</div>
+  <div class="h-line"></div>
+
+  <div class="phase-grid">
+    <div class="phase">
+      <div class="phase-num">Phase 01</div>
+      <div class="phase-title">預熱期</div>
+      <div class="phase-date">7/15 — 7/31</div>
+      <ul class="phase-list">
+        <li><strong>神秘預告貼文</strong>兩品牌 IG 同步釋出剪影</li>
+        <li><strong>KOL / KOC 廣撒宣傳</strong>頭部 KOL 約 2 位 + KOC 發 Threads 體驗文 / IG REELS</li>
+        <li><strong>媒體 PR</strong>單一媒體合作（例：波波黛莉）</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 02</div>
+      <div class="phase-title">開幕期</div>
+      <div class="phase-date">8/01 — 8/07</div>
+      <ul class="phase-list">
+        <li><strong>媒體 + KOL + KOC 提前試吃</strong>發送 Roundlab 公關禮</li>
+        <li><strong>聯名贈品</strong>購買聯名組合即贈手帕／絲巾／杯套（待討論）</li>
+        <li><strong>打卡活動</strong>tag #島中島（贈品形式待討論）</li>
+        <li><strong>QR 導流</strong>小仙島門市送客至誠品</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 03</div>
+      <div class="phase-title">中期</div>
+      <div class="phase-date">8/08 — 8/23</div>
+      <ul class="phase-list">
+        <li><strong>持續跑組合優惠活動</strong></li>
+        <li style="opacity:.5;font-style:italic;">可增加</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 04</div>
+      <div class="phase-title">收尾期</div>
+      <div class="phase-date">8/24 — 8/30</div>
+      <ul class="phase-list">
+        <li><strong>每日限量加碼</strong>購買茶飲加贈單片面膜</li>
+        <li><strong>結案 PR</strong>聲量與銷售雙報告</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-num">09 / 12</div>
+</section>
+
+
+<!-- ============ 10 KOL 操作矩陣 ============ -->
+<section id="s10" class="slide">
+  <div class="slide-tag">KOL Matrix</div>
+
+  <h2 class="h-zh">三組 KOL，三種聲音</h2>
+  <div class="h-en">A chorus that reaches every corner</div>
+  <div class="h-line"></div>
+
+  <div class="kol-grid">
+    <div class="kol-card ocean">
+      <div class="kol-type">Group A · Beauty</div>
+      <div class="kol-name" style="margin-bottom:20px;">美妝組</div>
+      <p class="kol-target">
+        Roundlab 既有合作 KOL<br>
+        美妝評測類、敏感肌 KOC
+      </p>
+      <div class="kol-msg">
+        強調 Roundlab 玻尿酸保水核心，<br>
+        以霜淇淋打卡作為自然 hook。
+      </div>
+    </div>
+
+    <div class="kol-card">
+      <div class="kol-type">Group B · Lifestyle</div>
+      <div class="kol-name" style="margin-bottom:20px;">生活風格組</div>
+      <p class="kol-target">
+        文青／生活感／攝影系 KOL<br>
+        誠品調性高度匹配
+      </p>
+      <div class="kol-msg">
+        操作「島嶼明信片」情感故事，<br>
+        把快閃做成可分享的「策展體驗」。
+      </div>
+    </div>
+
+    <div class="kol-card herb">
+      <div class="kol-type">Group C · Wellness</div>
+      <div class="kol-name" style="margin-bottom:20px;">漢方 / 茶飲組</div>
+      <p class="kol-target">
+        漢方養生 KOL、茶飲評測<br>
+        中醫師類專業 KOC
+      </p>
+      <div class="kol-msg">
+        小仙島漢方茶包深度評測，<br>
+        建立「內保養」專業認知。
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">10 / 12</div>
+</section>
+
+
+<!-- ============ 11 時程表 ============ -->
+<section id="s11" class="slide">
+  <div class="slide-tag">Timeline</div>
+
+  <h2 class="h-zh">三十天節奏表</h2>
+  <div class="h-en">The rhythm of an island summer</div>
+  <div class="h-line"></div>
+
+  <div class="timeline">
+    <div class="timeline-axis">
+      <div></div>
+      <div class="timeline-axis-labels">
+        <span>7/15</span>
+        <span>7/22</span>
+        <span>8/01</span>
+        <span>8/07</span>
+        <span>8/14</span>
+        <span>8/23</span>
+        <span>8/30</span>
+      </div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="timeline-label">預熱期<small>Phase 01 · Pre-launch</small></div>
+      <div class="timeline-bar">
+        <div class="timeline-fill" style="left:0%;width:34%;">7/15 — 7/31</div>
+      </div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="timeline-label">開幕期<small>Phase 02 · Opening</small></div>
+      <div class="timeline-bar">
+        <div class="timeline-fill ocean" style="left:34%;width:14%;">8/01 — 8/07</div>
+      </div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="timeline-label">活動期<small>常態優惠活動</small></div>
+      <div class="timeline-bar">
+        <div class="timeline-fill herb" style="left:48%;width:34%;">8/08 — 8/23</div>
+      </div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="timeline-label">收尾期<small>Phase 03 · Wrap</small></div>
+      <div class="timeline-bar">
+        <div class="timeline-fill" style="left:82%;width:14%;">8/24 — 8/30</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top:40px;text-align:center;font-family:'Noto Serif TC',serif;font-weight:300;font-size:15px;color:var(--ink-soft);letter-spacing:.1em;line-height:2;">
+    從一封信寄出的那天 ──<br>
+    到島嶼最終回的倒數計時，<br>
+    我們用 30 天，寫完一首給台灣女生的詩。
+  </p>
+
+  <div class="slide-num">11 / 12</div>
+</section>
+
+
+<!-- ============ 12 謝謝 ============ -->
+<section id="s12" class="slide thanks">
+  <div class="thanks-en">Thank you.</div>
+  <div class="thanks-line"></div>
+  <div class="thanks-zh">謝　謝</div>
+  <div class="thanks-meta">Roundlab × 小仙島 × 誠品南西</div>
+
+  <div class="slide-num">12 / 12</div>
+</section>
+
+<script>
+// Reveal on scroll
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');}
+  });
+},{threshold:.15});
+document.querySelectorAll('.slide').forEach(el=>{el.classList.add('fade-up');io.observe(el);});
+
+// Nav active state
+const slides=document.querySelectorAll('.slide');
+const navs=document.querySelectorAll('.nav a');
+const ioNav=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i=[...slides].indexOf(e.target);
+      navs.forEach(n=>n.classList.remove('active'));
+      if(navs[i])navs[i].classList.add('active');
+    }
+  });
+},{threshold:.5});
+slides.forEach(s=>ioNav.observe(s));
+
+// Keyboard navigation
+let current=0;
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){
+    e.preventDefault();
+    current=Math.min(current+1,slides.length-1);
+    slides[current].scrollIntoView({behavior:'smooth'});
+  }else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    current=Math.max(current-1,0);
+    slides[current].scrollIntoView({behavior:'smooth'});
+  }
+});
+</script>
+
+</body>
+</html>
